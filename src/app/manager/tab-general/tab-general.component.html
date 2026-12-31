@@ -4,7 +4,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Title (Searchtext)</mat-label>
         <input matInput [(ngModel)]="podcast.title" name="title" required #title />
-        @if (!title.filled) {
+        @if (!title.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -12,7 +12,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Description</mat-label>
         <textarea matInput [(ngModel)]="podcast.description" name="description" required rows="5" #description></textarea>
-        @if (!description.filled) {
+        @if (!description.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -20,7 +20,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Author</mat-label>
         <input matInput [(ngModel)]="podcast.author" name="author" required #author />
-        @if (!author.filled) {
+        @if (!author.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -28,7 +28,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Website</mat-label>
         <input matInput [(ngModel)]="podcast.website" name="website" required type="url" #website />
-        @if (!website.filled) {
+        @if (!website.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -37,7 +37,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Email</mat-label>
         <input matInput [(ngModel)]="podcast.email" name="email" required type="email" #email />
-        @if (!email.filled) {
+        @if (!email.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -57,7 +57,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Image Url</mat-label>
         <input matInput [(ngModel)]="podcast.imageUrl" name="imageUrl" required type="url" #imageUrl />
-        @if (!imageUrl.filled) {
+        @if (!imageUrl.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
