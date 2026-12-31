@@ -4,7 +4,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Title (Searchtext)</mat-label>
         <input matInput [(ngModel)]="podcastEpisode.title" name="title" required #title />
-        @if (!title.filled) {
+        @if (!title.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -12,7 +12,7 @@
       <mat-form-field class="standard-width">
         <mat-label>Episode Url</mat-label>
         <input matInput [(ngModel)]="podcastEpisode.episodeUrl" name="episodeUrl" required type="url" #episodeUrl />
-        @if (!episodeUrl.filled) {
+        @if (!episodeUrl.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
@@ -21,7 +21,7 @@
       <mat-form-field class="third-width">
         <mat-label>Byte Length</mat-label>
         <input matInput [(ngModel)]="podcastEpisode.length" name="length" required type="number" min="1" #length />
-        @if (!length.filled) {
+        @if (!length.value) {
           <mat-error>required</mat-error>
         }
       </mat-form-field>
