@@ -40,10 +40,13 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@angular/language-service": "^22.3.4",
+    "@eslint/js": "^10.0.1",
     "@types/file-saver": "^2.0.7",
     "@types/jasmine": "^5.1.13",
     "@types/jasminewd2": "~2.0.13",
     "@types/node": "^25.0.2",
+    "angular-eslint": "22.9.1",
+    "eslint": "^10.17.0",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "^5.13.0",
     "jasmine-spec-reporter": "~7.0.0",
@@ -54,6 +57,7 @@
     "karma-jasmine-html-reporter": "^2.1.0",
     "protractor": "~7.0.0",
     "ts-node": "~10.9.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
   }
 }

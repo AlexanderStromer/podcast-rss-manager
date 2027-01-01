@@ -9,8 +9,6 @@ type PodcastCategories = Record<string, Record<string, boolean>>;
 export class CategoryService {
   private readonly categories: PodcastCategories = categories as PodcastCategories;
 
-  constructor() {}
-
   getMainCategories(): string[] {
     return Object.keys(this.categories);
   }

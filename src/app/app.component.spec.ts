@@ -1,35 +1,40 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { TestBed } from '@angular/core/testing';
+import { Podcast } from 'podcast-feed-serializer';
 import { AppComponent } from './app.component';
+import { appConfig } from './app.config';
+import { ManagerService } from './manager/services';
 
 describe('AppComponent', () => {
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
-      declarations: [
-        AppComponent
-      ],
-    }).compileComponents();
-  }));
+      imports: [AppComponent],
+      providers: appConfig.providers
+    });
+  });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it(`should have as title 'podcast-rss-manager'`, () => {
+  it('should have the project title', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('podcast-rss-manager');
+    expect(fixture.componentInstance.title).toEqual('podcast-rss-manager');
   });
 
-  it('should render title', () => {
+  it('should render the toolbar title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement;
-    expect(compiled.querySelector('.content span').textContent).toContain('podcast-rss-manager app is running!');
+    expect(fixture.nativeElement.querySelector('mat-toolbar').textContent).toContain('Podcast RSS Manager');
+  });
+
+  it('should update the general tab when a feed is loaded', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    TestBed.inject(ManagerService).currentPodcast.set(new Podcast({ title: 'Imported podcast' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('input[name="title"]').value).toBe('Imported podcast');
   });
 });

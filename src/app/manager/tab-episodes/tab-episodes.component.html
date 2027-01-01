@@ -1,6 +1,6 @@
 <div style="padding: 20px; width: 500px;">
   <div class="button-row">
-    <button mat-stroked-button color="primary" (click)="new_clicked()">
+    <button mat-stroked-button color="primary" (click)="openDialog()">
       New Episode
     </button>
   </div>
@@ -15,7 +15,7 @@
               <div mat-line>{{ episode.publicationDate?.toDate() | date }}</div>
             </div>
             <div style="display: flex;">
-              <mat-icon class="icon" color="primary" (click)="edit(episode)">create</mat-icon>
+              <mat-icon class="icon" color="primary" (click)="openDialog(episode)">create</mat-icon>
               <mat-icon class="icon" color="warn" (click)="remove(episode)" style="margin-left: 10px;">delete_outline</mat-icon>
             </div>
           </div>

@@ -1,40 +1,34 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { MatBottomSheet } from "@angular/material/bottom-sheet";
 import { TitleHelpSheet, DescriptionHelpSheet, AuthorHelpSheet, WebsiteHelpSheet, EmailHelpSheet, LanguageHelpSheet, ExplicitHelpSheet, ImageUrlHelpSheet, CategoryHelpSheet, HelpSheet } from "../help";
 import { LanguageService, Language, CategoryService } from "../../services";
 import { Podcast } from "podcast-feed-serializer";
 import { ManagerService } from "../services";
 import { ComponentType } from "@angular/cdk/portal";
+import { FormsModule } from "@angular/forms";
+import { MatInputModule } from "@angular/material/input";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatSelectModule } from "@angular/material/select";
+import { MatIconModule } from "@angular/material/icon";
 
 @Component({
-    selector: "manager-tab-general",
+    selector: "app-manager-tab-general",
     templateUrl: "tab-general.component.html",
     styleUrls: ["../design-common.scss"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, MatInputModule, MatCheckboxModule, MatSelectModule, MatIconModule]
 })
-export class ManagerTabGeneralComponent implements OnInit, OnDestroy {
-  languages!: Language[];
-  categories!: string[];
-  podcast!: Podcast;
-
-  constructor(
-    private _bottomSheet: MatBottomSheet,
-    private languageService: LanguageService,
-    private categoryService: CategoryService,
-    private managerService: ManagerService
-  ) { }
-
-  ngOnInit() {
-    this.languages = this.languageService.get();
-    this.categories = this.categoryService.getMainCategories();
-    this.managerService.podcastFeed.subscribe(x => (this.podcast = x));
-    this.podcast = this.managerService.currentPodcast;
+export class ManagerTabGeneralComponent {
+  get podcast(): Podcast {
+    return this.managerService.currentPodcast();
   }
 
-  ngOnDestroy() {
-    this.managerService.podcastFeed.unsubscribe();
-  }
+  private readonly _bottomSheet = inject(MatBottomSheet);
+  private readonly languageService = inject(LanguageService);
+  private readonly categoryService = inject(CategoryService);
+  private readonly managerService = inject(ManagerService);
+
+  readonly languages: Language[] = this.languageService.get();
+  readonly categories = this.categoryService.getMainCategories();
 
   showHelp(name: string): void {
     this._bottomSheet.open(this.getSheet(name));
