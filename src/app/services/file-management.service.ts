@@ -3,18 +3,8 @@ import { saveAs } from "file-saver";
 
 @Injectable()
 export class FileManagementService {
-  constructor() {}
-
-  readFile(file: any): Promise<string> {
-    return new Promise<string>(x => {
-      var reader = new FileReader();
-
-      reader.onload = function(e: any) {
-        x(reader.result! as string);
-      };
-
-      reader.readAsText(file);
-    });
+  readFile(file: File): Promise<string> {
+    return file.text();
   }
 
   saveFile(content: string) {

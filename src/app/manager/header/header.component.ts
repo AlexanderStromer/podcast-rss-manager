@@ -1,39 +1,35 @@
-import { Component, ViewChild, ElementRef, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, ViewChild, ElementRef, inject } from "@angular/core";
 import { FileManagementService } from "../../services";
-import { Podcast, FeedSerializer } from "podcast-feed-serializer";
+import { FeedSerializer } from "podcast-feed-serializer";
 import { ManagerService } from "../services";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { MatIconModule } from "@angular/material/icon";
 
 @Component({
-    selector: "manager-header",
+    selector: "app-manager-header",
     templateUrl: "header.component.html",
     styleUrls: ["header.component.scss"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbarModule, MatTooltipModule, MatIconModule]
 })
-export class ManagerHeaderComponent implements OnInit {
-  private defaultPodcast: Podcast = new Podcast({ language: "en" });
+export class ManagerHeaderComponent {
   @ViewChild("file") file!: ElementRef;
 
-  constructor(
-    private fileManagementService: FileManagementService,
-    private managerService: ManagerService,
-    private snackBar: MatSnackBar
-  ) { }
-
-  ngOnInit() {
-    this.managerService.podcastFeed.next(this.defaultPodcast);
-  }
+  private readonly fileManagementService = inject(FileManagementService);
+  private readonly managerService = inject(ManagerService);
+  private readonly snackBar = inject(MatSnackBar);
 
   uploadFile_click() {
     this.file.nativeElement.click();
   }
 
   downloadFile_click() {
-    if (new FeedSerializer().isValidForSave(this.managerService.currentPodcast)) {
-      this.managerService.currentPodcast.sortEpisodesDescending();
+    const podcast = this.managerService.currentPodcast();
+    if (new FeedSerializer().isValidForSave(podcast)) {
+      podcast.sortEpisodesDescending();
       this.fileManagementService.saveFile(
-        new FeedSerializer().saveFeed(this.managerService.currentPodcast)
+        new FeedSerializer().saveFeed(podcast)
       );
     } else {
       this.snackBar.open("A valid podcast requires all fields in the General tab and at least 1 episode.", 'Close');
@@ -49,7 +45,7 @@ export class ManagerHeaderComponent implements OnInit {
             .loadFeed(x)
             .then(y => {
               y.sortEpisodesDescending();
-              this.managerService.podcastFeed.next(y);
+              this.managerService.currentPodcast.set(y);
             })
         );
     }

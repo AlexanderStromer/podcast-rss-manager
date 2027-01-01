@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { MatBottomSheet } from "@angular/material/bottom-sheet";
 import {
   HelpSheet, EpisodeTitleHelpSheet, EpisodeEpisodeUrlHelpSheet, EpisodeLengthHelpSheet, EpisodeDurationHelpSheet,
@@ -6,32 +6,29 @@ import {
   EpisodeImageUrlHelpSheet, EpisodeExplicitHelpSheet, EpisodeTitleDisplayHelpSheet,
   EpisodeEpisodeHelpSheet, EpisodeSeasonHelpSheet, EpisodeEpisodeTypeHelpSheet, EpisodeBlockHelpSheet
 } from "../help";
-import { ManagerService } from "../services";
 import { PodcastEpisode } from "podcast-feed-serializer";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { ComponentType } from "@angular/cdk/portal";
+import { FormsModule } from "@angular/forms";
+import { MatInputModule } from "@angular/material/input";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatSelectModule } from "@angular/material/select";
+import { MatIconModule } from "@angular/material/icon";
+import { MatButtonModule } from "@angular/material/button";
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
 @Component({
-    selector: "manager-episode-details-dialog",
+    selector: "app-manager-episode-details-dialog",
     templateUrl: "manager-episode-details-dialog.component.html",
     styleUrls: ["manager-episode-details-dialog.component.scss", "../design-common.scss"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, MatInputModule, MatCheckboxModule, MatSelectModule, MatIconModule, MatButtonModule, MatDatepickerModule]
 })
-export class ManagerEpisodeDetailsDialogComponent implements OnInit {
-  podcastEpisode!: PodcastEpisode;
-  showAllFields: boolean = false;
+export class ManagerEpisodeDetailsDialogComponent {
+  readonly podcastEpisode = new PodcastEpisode(inject<PodcastEpisode>(MAT_DIALOG_DATA));
+  showAllFields = false;
 
-  constructor(
-    private _bottomSheet: MatBottomSheet,
-    private managerService: ManagerService,
-    public dialogRef: MatDialogRef<ManagerEpisodeDetailsDialogComponent>
-  ) { }
-
-  ngOnInit() {
-    this.managerService.podcastEpisodeFeed.subscribe((x) => (this.podcastEpisode = new PodcastEpisode(x)));
-    this.podcastEpisode = new PodcastEpisode(this.managerService.currentPodcastEpisode);
-  }
+  private readonly _bottomSheet = inject(MatBottomSheet);
+  public readonly dialogRef = inject(MatDialogRef<ManagerEpisodeDetailsDialogComponent>);
 
   showHelp(name: string): void {
     this._bottomSheet.open(this.getSheet(name));
